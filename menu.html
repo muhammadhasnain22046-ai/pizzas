@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu - Shale-PIZZAzzz</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #b22222;
+            --secondary: #f7efe6;
+            --accent: #000000;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: #fff;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .navbar {
+            background-color: var(--secondary);
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: var(--primary) !important;
+            font-weight: 700;
+        }
+
+        .nav-link:hover {
+            color: #8b1a1a !important;
+        }
+
+        .dropdown-menu {
+            background-color: var(--secondary);
+        }
+
+        .dropdown-item:hover {
+            background-color: #e8dfd3;
+        }
+
+        .page-header {
+            /* background: linear-gradient(to right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('./img/lip-jVcha8wHtg8-unsplash.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            padding: 80px 0 40px;
+            text-align: center; */
+
+
+            background: linear-gradient(135deg, #6a040f, #370617);
+            color: var(--secondary);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .category-nav {
+            background-color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-pills .nav-link {
+            color: #555;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .nav-pills .nav-link.active {
+            /* background-color: var(--primary); */
+            background-color: transparent;
+            color: white;
+        }
+
+        .nav-pills .nav-link:hover:not(.active) {
+            background-color: #f0f0f0;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .menu-section {
+            scroll-margin-top: 120px;
+        }
+
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .item-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .veg {
+            background-color: green;
+            color: white;
+        }
+
+        .non-veg {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .spicy {
+            background-color: orange;
+            color: white;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .download-section {
+            background-color: var(--secondary);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .btn-secondary-custom {
+            background-color: var(--secondary);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary-custom:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 0.75rem 2rem;
+            font-weight: 700;
+        }
+
+        .btn-danger:hover {
+            background-color: #8b1a1a;
+            border-color: #8b1a1a;
+        }
+
+
+        footer {
+            background-color: var(--accent);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        footer h5 {
+            color: var(--primary);
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.5s ease;
+
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 60px 0 30px;
+            }
+
+            .category-nav {
+                padding: 15px 0;
+            }
+
+            .nav-pills .nav-link {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .menu-section {
+                scroll-margin-top: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-pizza-slice me-2"></i>Shale-PIZZAzzz
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            Menu
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="menu.html#pizza">Pizza</a></li>
+                            <li><a class="dropdown-item" href="menu.html#garlic-breads">Garlic Breads</a></li>
+                            <li><a class="dropdown-item" href="menu.html#sandwiches">Pizza Sandwiches</a></li>
+                            <li><a class="dropdown-item" href="menu.html#desserts">Desserts</a></li>
+                            <li><a class="dropdown-item" href="menu.html#beverages">Beverages</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./img/pizzamenu2.pdf" download>Menu Download (PDF)</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="locations.html">Store Location</a>
+                    </li>
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="locations.html">Locations</a>
+                    </li> -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="franchise.html">Franchise Info</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-4 text-light fw-bold">Menu</h1>
+            <p class="lead text-light">Freshly baked pizzas, sides, desserts, and more!</p>
+        </div>
+    </header>
+
+    <!-- Category Navigation -->
+    <div class="category-nav">
+        <div class="container">
+            <ul class="nav nav-pills justify-content-center flex-nowrap overflow-auto pb-2" id="categoryTabs">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#pizza">Pizza</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#garlic-breads">Garlic Breads</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#sandwiches">Pizza Sandwiches</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#desserts">Desserts</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#beverages">Beverages</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Pizza Section -->
+    <section id="pizza" class="menu-section">
+        <div class="container">
+            <h2 class="text-center display-6 fw-bold mb-5">Pizza</h2>
+            <div class="row">
+
+
+
+                <!-- Margherita -->
+                <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <!-- Placeholder for pizza-margherita.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Margherita.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Margherita Pizza</h5>
+                            <p class="card-text flex-grow-1">Classic pizza with tomato sauce, mozzarella, and fresh
+                                basil</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 299</p>
+                                <button class="btn btn-danger btn-sm px-4 fw-bold">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pepperoni -->
+                <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <!-- Placeholder for pizza-pepperoni.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Pepperoni.jpg') center/cover; position: relative;">
+                            <span class="item-badge non-veg">Non-Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Pepperoni Pizza</h5>
+                            <p class="card-text flex-grow-1">Loaded with spicy pepperoni and mozzarella cheese</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 399</p>
+                                <button class="btn btn-danger btn-sm px-4 fw-bold">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Veggie -->
+                <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <!-- Placeholder for pizza-veggie.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Veggie\ Delight.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Veggie Delight</h5>
+                            <p class="card-text flex-grow-1">Loaded with bell peppers, onions, olives, and mushrooms</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 349</p>
+                                <button class="btn btn-danger btn-sm px-4 fw-bold">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chicken -->
+                <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <!-- Placeholder for pizza-chicken.jpg -->
+                        <div
+                            style="height: 200px; background: url('https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80') center/cover; position: relative;">
+                            <span class="item-badge non-veg spicy">Spicy</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Chicken Supreme</h5>
+                            <p class="card-text flex-grow-1">Tender chicken pieces with onions, capsicum, and spicy
+                                sauce</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 449</p>
+                                <button class="btn btn-danger btn-sm px-4 fw-bold">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional pizzas to show 3-4 per row on desktop -->
+                <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <div
+                            style="height: 200px; background: url('./img/Farmhouse.jpeg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Farmhouse</h5>
+                            <p class="card-text flex-grow-1">A pizza that goes heavy on veggies including corn and
+                                olives</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 379</p>
+                                <button class="btn btn-danger btn-sm px-4 fw-bold">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <div
+                            style="height: 200px; background: url('./img/bbq2-img.jpg') center/cover; position: relative;">
+                            <span class="item-badge non-veg">Non-Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">BBQ Chicken</h5>
+                            <p class="card-text flex-grow-1">Smoky BBQ sauce with grilled chicken and onions</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 469</p>
+                                <button class="btn btn-danger btn-sm px-4 fw-bold">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garlic Breads Section -->
+    <section id="garlic-breads" class="menu-section bg-light">
+        <div class="container">
+            <h2 class="text-center display-6 fw-bold mb-5">Garlic Breads</h2>
+            <div class="row">
+                <!-- Classic Garlic Bread -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <!-- Placeholder for garlicbread-classic.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Classic\ Garlic\ Bread.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Classic Garlic Bread</h5>
+                            <p class="card-text flex-grow-1">Freshly baked bread with garlic butter and herbs</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 149</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cheese Garlic Bread -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <!-- Placeholder for garlicbread-cheese.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Cheese\ Garlic\ Bread.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Cheese Garlic Bread</h5>
+                            <p class="card-text flex-grow-1">Garlic bread topped with melted mozzarella cheese</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 199</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stuffed Garlic Bread -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow">
+                        <div
+                            style="height: 200px; background: url('./img/Stuffed\ Garlic\ Bread.jpeg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Stuffed Garlic Bread</h5>
+                            <p class="card-text flex-grow-1">Buttery garlic bread stuffed with aromatic cheese and herbs
+                            </p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 249</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pizza Sandwiches Section -->
+    <section id="sandwiches" class="menu-section">
+        <div class="container">
+            <h2 class="text-center display-6 fw-bold mb-5">Pizza Sandwiches</h2>
+            <div class="row">
+                <!-- Cheese Sandwich -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for sandwich-cheese.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Cheese\ Pizza\ Sandwich.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Cheese Pizza Sandwich</h5>
+                            <p class="card-text flex-grow-1">Toasted sandwich with pizza sauce and melted cheese</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 179</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chicken Sandwich -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for sandwich-chicken.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Chicken\ Pizza\ Sandwich.jpg') center/cover; position: relative;">
+                            <span class="item-badge non-veg">Non-Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Chicken Pizza Sandwich</h5>
+                            <p class="card-text flex-grow-1">Grilled chicken fillet with tangy pizza sauce and sautéed
+                                vegetables</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 229</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Veggie Sandwich -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <div
+                            style="height: 200px; background: url('./img/Veggie\ Pizza\ Sandwich2.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Veggie Pizza Sandwich</h5>
+                            <p class="card-text flex-grow-1">Deliciously loaded with garden-fresh vegetables and savory
+                                pizza sauce</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 199</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Desserts Section -->
+    <section id="desserts" class="menu-section bg-light">
+        <div class="container">
+            <h2 class="text-center display-6 fw-bold mb-5">Desserts</h2>
+            <div class="row">
+                <!-- Brownie -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for dessert-brownie.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Chocolate\ Brownie.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Chocolate Brownie</h5>
+                            <p class="card-text flex-grow-1">Indulgent, fudgy chocolate brownie topped with crunchy
+                                walnuts</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 129</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ice Cream -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for dessert-icecream.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Vanilla\ Ice\ Cream.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Vanilla Ice Cream</h5>
+                            <p class="card-text flex-grow-1">Lusciously creamy vanilla ice cream swirled with dark
+                                chocolate sauce</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 99</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cheesecake -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for dessert-cheesecake.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/New\ York\ Cheesecake.jpg  ') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">New York Cheesecake</h5>
+                            <p class="card-text flex-grow-1">Creamy cheesecake with berry compote topping</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 179</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beverages Section -->
+    <section id="beverages" class="menu-section">
+        <div class="container">
+            <h2 class="text-center display-6 fw-bold mb-5">Beverages</h2>
+            <div class="row">
+                <!-- Coke -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for drink-coke.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Coca\ Cola.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Coca Cola</h5>
+                            <p class="card-text flex-grow-1">Crisp, refreshing cola served perfectly chilled with ice
+                                cubes</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 60</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orange Juice -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for drink-orange.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Fresh\ Orange\ Juice.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Fresh Orange Juice</h5>
+                            <p class="card-text flex-grow-1">Freshly squeezed orange juice made with ripe oranges, no
+                                added sugar</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 90</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Milkshake -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card shadow h-100">
+                        <!-- Placeholder for drink-milkshake.jpg -->
+                        <div
+                            style="height: 200px; background: url('./img/Chocolate\ Milkshake2.jpg') center/cover; position: relative;">
+                            <span class="item-badge veg">Veg</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Chocolate Milkshake</h5>
+                            <p class="card-text flex-grow-1">Creamy chocolate milkshake topped with whipped cream</p>
+                            <div class="mt-auto">
+                                <p class="price">Rs 120</p>
+                                <button class="btn btn-danger btn-sm">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Menu Section -->
+    <section class="download-section">
+        <div class="container">
+            <h2 class="mb-4">Download Our Full Menu</h2>
+            <p class="mb-4">Get our complete menu with all items and prices in PDF format</p>
+            <a href="./img/pizzamenu2.pdf" class="btn btn-secondary-custom" download>
+                <i class="fas fa-download me-2"></i>Download Full Menu (PDF)
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Information</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Pizza Street, Food City, FC 12345</p>
+                    <p><i class="fas fa-phone me-2"></i> +1 (234) 567-8900</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@shalepizzazz.com</p>
+                    <p><i class="fas fa-clock me-2"></i> Mon-Sun: 11:00 AM - 11:00 PM</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="locations.html">Store Location</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="feedback.html">Feedback</a></li>
+                        <li><a href="franchise.html">Franchise Info</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <p class="mt-3">Subscribe to our newsletter for special offers</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-danger" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2023 Shale-PIZZAzzz. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SweetAlert2 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script>
+        // Smooth scrolling for category navigation (only in-page category links)
+        document.querySelectorAll('.category-nav .nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+
+                if (targetSection) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    // Update active tab
+                    document.querySelectorAll('.category-nav .nav-link').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Update active tab on scroll
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('.menu-section');
+            const navLinks = document.querySelectorAll('.category-nav .nav-link');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+
+
+
+        // Event delegation for all "Add to Cart" buttons
+        document.addEventListener("DOMContentLoaded", function () {
+            const cartButtons = document.querySelectorAll(".btn-danger");
+
+            cartButtons.forEach(button => {
+                button.addEventListener("click", function () {
+                    const card = this.closest(".card");
+                    const title = card.querySelector(".card-title").innerText;
+                    const description = card.querySelector(".card-text").innerText;
+                    const price = card.querySelector(".price").innerText;
+                    const badge = card.querySelector(".item-badge").innerText;
+
+                    Swal.fire({
+                        title: `<strong>${title}</strong>`,
+                        html: `
+                        <p><b>Type:</b> ${badge}</p>
+                        <p><b>Description:</b> ${description}</p>
+                        <p><b>Price:</b> ${price}</p>
+                        <hr>
+                        <p>Would you like to confirm your order?</p>
+                    `,
+                        icon: 'info',
+                        showCancelButton: true,
+                        confirmButtonText: 'Confirm Order',
+                        cancelButtonText: 'Cancel',
+                        reverseButtons: true,
+                        confirmButtonColor: '#d33'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Order Booked!',
+                                text: `Your order for ${title} has been confirmed.`,
+                                confirmButtonColor: '#d33'
+                            });
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
